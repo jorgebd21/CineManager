@@ -6,7 +6,7 @@ info:
     Microservicio web de alto rendimiento desarrollado en C++20 utilizando el framework Crow y SQLite3.
   version: 1.0.0
   contact:
-    name: Jorge Beneyto
+    name: Jorge Baeza Diaz
     url: https://github.com/jorgebd21/CineManager
 servers:
   - url: http://localhost:8080

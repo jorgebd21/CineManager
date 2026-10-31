@@ -2,7 +2,7 @@
 
 > **Proyecto:** CineManager · **Fecha:** 2026  
 > **Estado:** Producción Consolidada  
-> **Autor:** Jorge Beneyto · **Lenguaje:** C++20 · **Frameworks:** Qt6, Crow C++, SQLite3, GoogleTest  
+> **Autor:** Jorge Baeza Diaz · **Lenguaje:** C++20 · **Frameworks:** Qt6, Crow C++, SQLite3, GoogleTest  
 
 ---
 
