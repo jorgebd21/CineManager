@@ -57,13 +57,12 @@
       fill: url(#textGrad);
       letter-spacing: -1.5px;
     }
-    .brand-subtitle {
+    .brand-chip-text {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: 20px;
+      font-weight: 700;
+      font-size: 11.5px;
       fill: #38BDF8;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: 1.5px;
     }
     .brand-desc {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -72,18 +71,19 @@
       fill: #94A3B8;
       line-height: 24px;
     }
-    .badge-pill {
-      font-family: "SF Pro Text", -apple-system, monospace;
-      font-size: 12px;
+    .badge-pill-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 11.5px;
       font-weight: 600;
-      fill: #F8FAFC;
+      fill: #F1F5F9;
+      letter-spacing: 0.2px;
     }
   </style>
 
   <!-- Fondo Base con Esquinas Redondeadas -->
   <rect width="1200" height="420" rx="16" fill="url(#bgGrad)" />
 
-  <!-- Patrón de Cuícula de Perspectiva Tecnológica -->
+  <!-- Patrón de Retícula de Perspectiva Tecnológica -->
   <g opacity="0.08" stroke="#38BDF8" stroke-width="1">
     <line x1="0" y1="50" x2="1200" y2="50" />
     <line x1="0" y1="120" x2="1200" y2="120" />
@@ -169,11 +169,11 @@
   </g>
 
   <!-- ================= LADO IZQUIERDO: TEXTO Y MARCA ================= -->
-  <!-- Chip de Categoría / Versión -->
+  <!-- Chip de Categoría / Versión (Perfeccionado: Ancho holgado 230px, texto centrado verticalmente con respiro) -->
   <g transform="translate(80, 75)">
-    <rect x="0" y="0" width="168" height="28" rx="14" fill="#0369A1" fill-opacity="0.25" stroke="#0284C7" stroke-width="1" />
-    <circle cx="14" cy="14" r="4" fill="#38BDF8" />
-    <text x="26" y="19" class="brand-subtitle" font-size="11" letter-spacing="1">C++20 CORE PLATFORM</text>
+    <rect x="0" y="0" width="230" height="28" rx="14" fill="#0369A1" fill-opacity="0.25" stroke="#0284C7" stroke-width="1" />
+    <circle cx="16" cy="14" r="4.5" fill="#38BDF8" />
+    <text x="30" y="14" dominant-baseline="central" class="brand-chip-text">C++20 CORE PLATFORM</text>
   </g>
 
   <!-- Título Principal -->
@@ -183,45 +183,57 @@
 
   <!-- Subtítulo / Propuesta de Valor -->
   <g transform="translate(80, 195)">
-    <text class="brand-desc" font-size="17" fill="#E2E8F0" font-weight="500">
+    <text class="brand-desc" font-size="16" fill="#E2E8F0" font-weight="500">
       Plataforma Transaccional de Taquilla &amp; Microservicio REST de Alto Rendimiento
     </text>
-    <text class="brand-desc" y="28">
+    <text class="brand-desc" font-size="14.5" fill="#94A3B8" y="24">
       Arquitectura Hexagonal desacoplada en C++20 • Backend Asíncrono Crow • Cliente Reactivo Qt6
     </text>
   </g>
 
-  <!-- Píldoras de Especificaciones Técnicas (Feature Pills) -->
+  <!-- ================= PÍLDORAS DE ESPECIFICACIONES TÉCNICAS (FEATURE PILLS) ================= -->
+  <!-- Cuatro recuadros con iconos vectoriales integrados, ancho holgado (148px) y texto matemáticamente centrado -->
   <g transform="translate(80, 275)">
     <!-- Pill 1: C++20 Hexagonal -->
     <g transform="translate(0, 0)">
-      <rect x="0" y="0" width="130" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
-      <text x="14" y="20" class="badge-pill">⚡ C++20 Hexagonal</text>
+      <rect x="0" y="0" width="148" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <!-- Icono Vectorial Rayo C++20 -->
+      <path d="M16 8L10 17H16L14 24L22 14H16L18 8Z" fill="#38BDF8" transform="scale(0.85) translate(3, 1)" />
+      <text x="32" y="16" dominant-baseline="central" class="badge-pill-text">C++20 Hexagonal</text>
     </g>
+
     <!-- Pill 2: Crow REST API -->
-    <g transform="translate(140, 0)">
-      <rect x="0" y="0" width="135" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
-      <text x="14" y="20" class="badge-pill">🚀 Crow REST :8080</text>
+    <g transform="translate(158, 0)">
+      <rect x="0" y="0" width="148" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <!-- Icono Vectorial Cohete / Red REST -->
+      <path d="M12 7C14 7 19 8.5 21 13.5C21 13.5 19.5 18.5 14.5 19.5L13.5 17.5L11 19L9.5 16.5L11 14L9 13L12 7Z" fill="#C084FC" transform="scale(0.8) translate(5, 3)" />
+      <text x="32" y="16" dominant-baseline="central" class="badge-pill-text">Crow REST API</text>
     </g>
-    <!-- Pill 3: Qt6 Desktop -->
-    <g transform="translate(285, 0)">
-      <rect x="0" y="0" width="125" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
-      <text x="14" y="20" class="badge-pill">🖥️ Qt6 Desktop GUI</text>
+
+    <!-- Pill 3: Qt6 Desktop GUI -->
+    <g transform="translate(316, 0)">
+      <rect x="0" y="0" width="148" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <!-- Icono Vectorial Monitor Qt6 -->
+      <path d="M7 8H21C21.6 8 22 8.4 22 9V17C22 17.6 21.6 18 21 18H7C6.4 18 6 17.6 6 17V9C6 8.4 6.4 8 7 8ZM11 20H17V22H11V20Z" fill="#34D399" transform="scale(0.75) translate(6, 4)" />
+      <text x="32" y="16" dominant-baseline="central" class="badge-pill-text">Qt6 Desktop GUI</text>
     </g>
+
     <!-- Pill 4: Nayuki QR Engine -->
-    <g transform="translate(420, 0)">
-      <rect x="0" y="0" width="130" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
-      <text x="14" y="20" class="badge-pill">🎫 ISO/IEC 18004 QR</text>
+    <g transform="translate(474, 0)">
+      <rect x="0" y="0" width="148" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <!-- Icono Vectorial QR / Ticket -->
+      <path d="M7 7H13V13H7V7ZM9 9V11H11V9H9ZM15 7H21V13H15V7ZM17 9V11H19V9H17ZM7 15H13V21H7V15ZM9 17V19H11V17H9ZM15 15H17V17H15V15ZM19 15H21V17H19V15ZM17 17H19V19H17V17ZM15 19H17V21H15V19ZM19 19H21V21H19V19Z" fill="#FBBF24" transform="scale(0.75) translate(6, 4)" />
+      <text x="32" y="16" dominant-baseline="central" class="badge-pill-text">Nayuki QR ISO</text>
     </g>
   </g>
 
   <!-- Línea Acento Inferior en Gradiente Neón -->
-  <rect x="80" y="340" width="550" height="2" rx="1" fill="url(#neonCyan)" />
+  <rect x="80" y="340" width="620" height="2" rx="1" fill="url(#neonCyan)" />
   <circle cx="80" cy="341" r="3" fill="#00F0FF" filter="url(#glowCyan)" />
-  <circle cx="630" cy="341" r="3" fill="#7000FF" filter="url(#glowCyan)" />
+  <circle cx="700" cy="341" r="3" fill="#7000FF" filter="url(#glowCyan)" />
 
   <g transform="translate(80, 365)">
-    <text font-family="-apple-system, BlinkMacSystemFont, monospace" font-size="12" fill="#64748B">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748B">
       ACID Transactions • Fine-Grained Session Locks • 32/32 GoogleTests Passing
     </text>
   </g>
