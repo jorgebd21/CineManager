@@ -469,7 +469,8 @@ Capturas reales de todas las vistas del cliente gráfico en producción:
 |:-:|:-:|
 | ![Selección de Cine](assets/cine.jpg) | ![Cartelera](assets/cartelera.jpg) |
 
-> 🤖 **Nota:** Las imágenes de portada de los complejos de cine y los carteles de las películas mostrados en la aplicación han sido **generados con Inteligencia Artificial** con fines demostrativos.
+> [!NOTE]
+> Las imágenes de portada de los complejos de cine y los carteles de las películas mostrados en la aplicación han sido **generados con Inteligencia Artificial** con fines demostrativos.
 
 | Selección de Sesión | Mapa de Butacas |
 |:-:|:-:|
@@ -483,7 +484,7 @@ Capturas reales de todas las vistas del cliente gráfico en producción:
 
 **Error de Conexión — Servidor REST API No Disponible**
 
-![Error de API](assets/error_api.jng)
+![Error de API](assets/error_api.png)
 
 </div>
 
@@ -491,14 +492,17 @@ Capturas reales de todas las vistas del cliente gráfico en producción:
 
 ## 7. Suite de Pruebas Automatizadas (GoogleTest)
 
-Ubicada en `tests/`, la suite automatizada cubre el 100% de los casos críticos del dominio y la persistencia:
+Ubicada en `tests/`, la suite automatizada cubre el 100% de los casos críticos del dominio, persistencia, integridad referencial y condiciones de carrera extrema (32 tests en 7 suites):
 
-| Archivo de Test | Casos de Prueba Verificados |
-| :--- | :--- |
-| **`test_usuario_repo.cpp`** | Inserción CRUD de usuarios, hashing de contraseñas, autenticación positiva/negativa y validación del método `esValido()`. |
-| **`test_reserva_repo.cpp`** | Inserción de reservas con tarifas dinámicas, consulta por sesión y verificación de la restricción `UNIQUE (sesion_id, fila, columna)`. |
-| **`test_cinema_repos.cpp`** | Gestión de cines, salas y sesiones, validación de cascadas y consultas de cartelera. |
-| **`test_concurrency.cpp`** | Simulación de 10 hilos simultáneos compitiendo por la misma butaca (sólo 1 gana) y pruebas de rollback transaccional ante lotes con conflicto parcial. |
+| Archivo de Test | Suite GoogleTest | Casos de Prueba Verificados |
+| :--- | :--- | :--- |
+| **`test_usuario_repo.cpp`** | `UsuarioRepoTest` (6 tests) | Inserción CRUD de usuarios, hashing seguro de contraseñas, autenticación positiva/negativa, unicidad de email/DNI y codificación UTF-8. |
+| **`test_reserva_repo.cpp`** | `ReservaRepoTest` (5 tests) | Inserción de reservas con tarifas dinámicas, consulta por sesión y validación de restricción `UNIQUE (sesion_id, fila, columna)`. |
+| **`test_cinema_repos.cpp`** | `CinemaReposTest` (5 tests) | Gestión CRUD de cines, salas y sesiones, validación de cascadas y joins relacionales de cartelera sin problemas $N+1$. |
+| **`test_concurrency.cpp`** | `ConcurrencyTest` (4 tests) | Simulación de contención extrema con 100 hilos sobre la misma butaca (1 gana, 99 rechazados), reservas masivas de 100 hilos sin colisión, rollback transaccional en lotes solapados y aislamiento entre sesiones. |
+| **`test_expiration_toctou.cpp`** | `ExpirationToctouTest` (3 tests) | Ciclo de vida y parada limpia del hilo supervisor, purga automática de reservas pendientes expiradas y prevención de carreras TOCTOU entre reserva y purga. |
+| **`test_database_integrity.cpp`** | `DatabaseIntegrityTest` (5 tests) | Verificación de journal WAL, rechazo de inserción con claves foráneas inválidas, borrado en cascada integral y atomicidad de transacciones SQLite. |
+| **`test_domain_rules.cpp`** | `DomainRulesTest` (4 tests) | Detección de aforo completo / sala llena, desglose y cálculo de tarifas mixtas con valores frontera, inmunidad a inyección SQL y validación de modelos. |
 
 ### Ejecución de Pruebas
 ```bash

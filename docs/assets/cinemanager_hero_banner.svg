@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <!-- Paleta de Degradados Cinematográficos Premium -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08090E" />
+      <stop offset="50%" stop-color="#0F131D" />
+      <stop offset="100%" stop-color="#161B29" />
+    </linearGradient>
+
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#7000FF" />
+    </linearGradient>
+
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB800" />
+      <stop offset="100%" stop-color="#FF5C00" />
+    </linearGradient>
+
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <linearGradient id="seatAvailable" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#00A3FF" stop-opacity="0.2" />
+    </linearGradient>
+
+    <linearGradient id="seatSelected" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FF5C00" stop-opacity="0.3" />
+    </linearGradient>
+
+    <linearGradient id="seatOccupied" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#990033" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Filtros de Brillo Holográfico -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24" result="blur" />
+    </filter>
+  </defs>
+
+  <style>
+    .brand-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      fill: url(#textGrad);
+      letter-spacing: -1.5px;
+    }
+    .brand-subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      fill: #38BDF8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .brand-desc {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      fill: #94A3B8;
+      line-height: 24px;
+    }
+    .badge-pill {
+      font-family: "SF Pro Text", -apple-system, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #F8FAFC;
+    }
+  </style>
+
+  <!-- Fondo Base con Esquinas Redondeadas -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <!-- Patrón de Cuícula de Perspectiva Tecnológica -->
+  <g opacity="0.08" stroke="#38BDF8" stroke-width="1">
+    <line x1="0" y1="50" x2="1200" y2="50" />
+    <line x1="0" y1="120" x2="1200" y2="120" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="290" x2="1200" y2="290" />
+    <line x1="0" y1="380" x2="1200" y2="380" />
+    <line x1="200" y1="0" x2="200" y2="420" />
+    <line x1="400" y1="0" x2="400" y2="420" />
+    <line x1="600" y1="0" x2="600" y2="420" />
+    <line x1="800" y1="0" x2="800" y2="420" />
+    <line x1="1000" y1="0" x2="1000" y2="420" />
+  </g>
+
+  <!-- Luces Ambientales de Fondo (Glow Spheres) -->
+  <circle cx="980" cy="180" r="140" fill="#00F0FF" opacity="0.12" filter="url(#softGlow)" />
+  <circle cx="1100" cy="280" r="160" fill="#7000FF" opacity="0.10" filter="url(#softGlow)" />
+  <circle cx="140" cy="80" r="120" fill="#FFB800" opacity="0.06" filter="url(#softGlow)" />
+
+  <!-- ================= LADO DERECHO: ARTE VECTORIAL / HOLOGRÁFICO ================= -->
+  <!-- Pantalla Curva del Cine (Proyección Superior) -->
+  <path d="M 760 85 Q 960 55 1140 85" fill="none" stroke="url(#neonCyan)" stroke-width="3.5" filter="url(#glowCyan)" />
+  <path d="M 780 92 Q 960 68 1120 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 6" />
+
+  <!-- Haz de Luz de la Pantalla -->
+  <polygon points="760,85 1140,85 1110,130 790,130" fill="url(#neonCyan)" opacity="0.04" />
+
+  <!-- Matriz Isométrica de Butacas (Cinema Seating Grid) -->
+  <!-- Fila 1 -->
+  <g transform="translate(780, 150)">
+    <rect x="0" y="0" width="34" height="26" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="44" y="0" width="34" height="26" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="88" y="0" width="34" height="26" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="144" y="0" width="34" height="26" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="188" y="0" width="34" height="26" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="232" y="0" width="34" height="26" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="288" y="0" width="34" height="26" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="332" y="0" width="34" height="26" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+  </g>
+
+  <!-- Fila 2 -->
+  <g transform="translate(770, 195)">
+    <rect x="0" y="0" width="36" height="28" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="46" y="0" width="36" height="28" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="92" y="0" width="36" height="28" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="150" y="0" width="36" height="28" rx="6" fill="url(#seatSelected)" stroke="#FFB800" stroke-opacity="0.8" stroke-width="1.5" />
+    <rect x="196" y="0" width="36" height="28" rx="6" fill="url(#seatSelected)" stroke="#FFB800" stroke-opacity="0.8" stroke-width="1.5" />
+    <rect x="242" y="0" width="36" height="28" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="300" y="0" width="36" height="28" rx="6" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="346" y="0" width="36" height="28" rx="6" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+  </g>
+
+  <!-- Fila 3 -->
+  <g transform="translate(760, 245)">
+    <rect x="0" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="48" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="96" y="0" width="38" height="30" rx="7" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="156" y="0" width="38" height="30" rx="7" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="204" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="252" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="312" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="360" y="0" width="38" height="30" rx="7" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+  </g>
+
+  <!-- Fila 4 (VIP Premium) -->
+  <g transform="translate(750, 300)">
+    <rect x="0" y="0" width="40" height="32" rx="8" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="52" y="0" width="40" height="32" rx="8" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="104" y="0" width="40" height="32" rx="8" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="166" y="0" width="40" height="32" rx="8" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="218" y="0" width="40" height="32" rx="8" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="270" y="0" width="40" height="32" rx="8" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="332" y="0" width="40" height="32" rx="8" fill="url(#seatAvailable)" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="384" y="0" width="40" height="32" rx="8" fill="url(#seatOccupied)" stroke="#FF3366" stroke-opacity="0.4" stroke-width="1" />
+  </g>
+
+  <!-- Tarjeta Holográfica Flotante (Live Concurrency Metrics) -->
+  <g transform="translate(860, 340)">
+    <rect x="0" y="0" width="260" height="48" rx="10" fill="#0F172A" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.2" />
+    <circle cx="20" cy="24" r="5" fill="#10B981" />
+    <circle cx="20" cy="24" r="10" fill="#10B981" opacity="0.3" filter="url(#glowCyan)" />
+    <text x="36" y="22" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">ZERO-COLLISION LOCKING</text>
+    <text x="36" y="36" font-family="-apple-system, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">SQLite WAL • 100 Threads Active</text>
+  </g>
+
+  <!-- ================= LADO IZQUIERDO: TEXTO Y MARCA ================= -->
+  <!-- Chip de Categoría / Versión -->
+  <g transform="translate(80, 75)">
+    <rect x="0" y="0" width="168" height="28" rx="14" fill="#0369A1" fill-opacity="0.25" stroke="#0284C7" stroke-width="1" />
+    <circle cx="14" cy="14" r="4" fill="#38BDF8" />
+    <text x="26" y="19" class="brand-subtitle" font-size="11" letter-spacing="1">C++20 CORE PLATFORM</text>
+  </g>
+
+  <!-- Título Principal -->
+  <g transform="translate(80, 155)">
+    <text class="brand-title">Cine<tspan fill="#38BDF8">Manager</tspan></text>
+  </g>
+
+  <!-- Subtítulo / Propuesta de Valor -->
+  <g transform="translate(80, 195)">
+    <text class="brand-desc" font-size="17" fill="#E2E8F0" font-weight="500">
+      Plataforma Transaccional de Taquilla &amp; Microservicio REST de Alto Rendimiento
+    </text>
+    <text class="brand-desc" y="28">
+      Arquitectura Hexagonal desacoplada en C++20 • Backend Asíncrono Crow • Cliente Reactivo Qt6
+    </text>
+  </g>
+
+  <!-- Píldoras de Especificaciones Técnicas (Feature Pills) -->
+  <g transform="translate(80, 275)">
+    <!-- Pill 1: C++20 Hexagonal -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="130" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <text x="14" y="20" class="badge-pill">⚡ C++20 Hexagonal</text>
+    </g>
+    <!-- Pill 2: Crow REST API -->
+    <g transform="translate(140, 0)">
+      <rect x="0" y="0" width="135" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <text x="14" y="20" class="badge-pill">🚀 Crow REST :8080</text>
+    </g>
+    <!-- Pill 3: Qt6 Desktop -->
+    <g transform="translate(285, 0)">
+      <rect x="0" y="0" width="125" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <text x="14" y="20" class="badge-pill">🖥️ Qt6 Desktop GUI</text>
+    </g>
+    <!-- Pill 4: Nayuki QR Engine -->
+    <g transform="translate(420, 0)">
+      <rect x="0" y="0" width="130" height="32" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <text x="14" y="20" class="badge-pill">🎫 ISO/IEC 18004 QR</text>
+    </g>
+  </g>
+
+  <!-- Línea Acento Inferior en Gradiente Neón -->
+  <rect x="80" y="340" width="550" height="2" rx="1" fill="url(#neonCyan)" />
+  <circle cx="80" cy="341" r="3" fill="#00F0FF" filter="url(#glowCyan)" />
+  <circle cx="630" cy="341" r="3" fill="#7000FF" filter="url(#glowCyan)" />
+
+  <g transform="translate(80, 365)">
+    <text font-family="-apple-system, BlinkMacSystemFont, monospace" font-size="12" fill="#64748B">
+      ACID Transactions • Fine-Grained Session Locks • 32/32 GoogleTests Passing
+    </text>
+  </g>
+</svg>
