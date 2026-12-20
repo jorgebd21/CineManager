@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
-  title: CineManager REST API
+  title: CineManager REST & WebSocket API
   description: >
-    Especificación OpenAPI 3.0 del backend REST API de CineManager.
+    Especificación OpenAPI 3.0 del backend REST API y streaming WebSocket de CineManager.
     Microservicio web de alto rendimiento desarrollado en C++20 utilizando el framework Crow y SQLite3.
-  version: 1.0.0
+  version: 2.1.0
   contact:
     name: Jorge Baeza Diaz
     url: https://github.com/jorgebd21/CineManager
@@ -25,6 +25,8 @@ tags:
     description: Registro e inicio de sesión de usuarios por DNI
   - name: Reservas
     description: Creación transaccional de reservas y compra de entradas
+  - name: WebSockets
+    description: Streaming en tiempo real de eventos de ocupación y liberación de butacas
 
 paths:
   /api/v1/health:
@@ -298,6 +300,39 @@ paths:
               example:
                 error: "No se pudieron realizar las reservas (butacas ocupadas o sesión inválida)."
 
+  /ws/sesiones/{id}:
+    get:
+      tags:
+        - WebSockets
+      summary: Suscripción WebSocket a eventos de butacas en tiempo real
+      description: >
+        Realiza el upgrade HTTP a protocolo WebSocket (RFC 6455) para recibir notificaciones JSON
+        en tiempo real (`SeatEvent`) cada vez que una butaca de la sesión se reserva (`RESERVED`)
+        o expira (`EXPIRED`).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador entero de la sesión a monitorizar
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '101':
+          description: Switching Protocols - Canal WebSocket establecido (emite tramas JSON con esquema SeatEvent)
+        '400':
+          description: Identificador de sesión inválido en ruta WebSocket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Sesión no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   schemas:
     HealthResponse:
@@ -435,3 +470,35 @@ components:
       properties:
         error:
           type: string
+
+    SeatEvent:
+      type: object
+      required:
+        - type
+        - sesion_id
+        - fila
+        - columna
+        - estado
+        - timestamp
+      properties:
+        type:
+          type: string
+          enum: [RESERVED, EXPIRED]
+          description: Tipo de transición sobre la butaca
+        sesion_id:
+          type: integer
+          example: 1
+        fila:
+          type: integer
+          example: 3
+        columna:
+          type: integer
+          example: 4
+        estado:
+          type: string
+          example: "COMPRADO"
+        timestamp:
+          type: integer
+          format: int64
+          description: Marca de tiempo UNIX epoch (segundos)
+          example: 1734720000

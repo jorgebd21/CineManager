@@ -4,7 +4,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
     message(FATAL_ERROR "¡Error! No se permite compilar en la carpeta raíz. Por favor, crea una carpeta 'build' (mkdir build), entra en ella (cd build) y ejecuta 'cmake ..'")
 endif()
 
-project(CineManager VERSION 2.0 LANGUAGES CXX)
+project(CineManager VERSION 2.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,7 +12,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(ENABLE_ASAN "Habilitar AddressSanitizer y UndefinedBehaviorSanitizer" OFF)
 if(ENABLE_ASAN)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -fsanitize=undefined")
+    if(MSVC)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /fsanitize=address")
+    else()
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -fsanitize=undefined")
+    endif()
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -157,6 +161,7 @@ endif()
 
 set(SERVER_SOURCES
     apps/server/src/api_controller.cpp
+    apps/server/src/ws_session_hub.cpp
     apps/server/app/main_server.cpp
 )
 
@@ -185,6 +190,7 @@ set(TEST_SOURCES
     tests/test_expiration_toctou.cpp
     tests/test_database_integrity.cpp
     tests/test_domain_rules.cpp
+    tests/test_seat_events.cpp
 )
 
 add_executable(CineManagerTests ${TEST_SOURCES})

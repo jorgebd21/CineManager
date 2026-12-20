@@ -18,7 +18,7 @@
   <a href="https://www.qt.io/"><img src="https://img.shields.io/badge/Desktop-Qt6%20Widgets-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt6" /></a>
   <a href="https://www.sqlite.org/"><img src="https://img.shields.io/badge/Engine-SQLite3%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite3" /></a>
   <br/>
-  <a href="#tests"><img src="https://img.shields.io/badge/Tests-32%2F32%20Passing%20(100%25)-34A853?style=for-the-badge&logo=google&logoColor=white" alt="GoogleTest" /></a>
+  <a href="#tests"><img src="https://img.shields.io/badge/Tests-37%2F37%20Passing%20(100%25)-34A853?style=for-the-badge&logo=google&logoColor=white" alt="GoogleTest" /></a>
   <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-Multi--stage%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
   <a href="ARCHITECTURE.md"><img src="https://img.shields.io/badge/Architecture-Hexagonal%20Ports-E25A1C?style=for-the-badge" alt="Architecture" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F1C40F?style=for-the-badge" alt="License: MIT" /></a>
@@ -67,7 +67,7 @@ curl -s http://localhost:8080/api/v1/health | jq .
 ```json
 {
   "status": "ok",
-  "app": "CineManager REST API v2.0 (C++20 Hexagonal)"
+  "app": "CineManager REST API v2.1.0 (C++20 Hexagonal)"
 }
 ```
 
@@ -317,6 +317,7 @@ El microservicio expone endpoints versionados bajo el prefijo `/api/v1/`:
 | `POST` | `/api/v1/auth/login` | Validación de credenciales de usuario por DNI | `{"dni": "...", "password": "..."}` | `200 OK` |
 | `POST` | `/api/v1/auth/register` | Registro de nuevos usuarios con rol `CLIENTE` | `{"dni": "...", "nombre": "...", ...}` | `201 Created` |
 | `POST` | `/api/v1/reservas` | Compra atómica y transaccional de asientos | `{"sesion_id": 1, "reservas": [...]}` | `201 Created` |
+| `WS` | `/ws/sesiones/{id}` | Streaming en tiempo real de eventos de butacas (`RESERVED` / `EXPIRED`) | *Upgrade WebSocket* | `101 Switching Protocols` |
 
 <details>
 <summary><b>📦 Ver Ejemplo Completo de Compra de Asientos vía cURL</b></summary>
@@ -350,27 +351,28 @@ curl -X POST http://localhost:8080/api/v1/reservas \
 <a id="tests"></a>
 ## 🧪 Suite de Pruebas Automatizadas
 
-CineManager implementa una batería integral con **32 pruebas automatizadas** sobre **GoogleTest**, ejecutables en un solo paso:
+CineManager implementa una batería integral con **37 pruebas automatizadas** sobre **GoogleTest**, ejecutables en un solo paso:
 
 ```bash
 ./build/bin/CineManagerTests
 ```
 
 ```text
-[==========] Running 32 tests from 7 test suites.
+[==========] Running 37 tests from 8 test suites.
 [----------] 6 tests from UsuarioRepoTest (70 ms)
-[----------] 5 tests from ReservaRepoTest (152 ms)
-[----------] 5 tests from CinemaReposTest (91 ms)
-[----------] 4 tests from ConcurrencyTest (426 ms)
+[----------] 5 tests from ReservaRepoTest (105 ms)
+[----------] 5 tests from CinemaReposTest (68 ms)
+[----------] 4 tests from ConcurrencyTest (337 ms)
   [ RUN      ] ConcurrencyTest.ContencionExtrema100HilosMismaButaca
-  [       OK ] ConcurrencyTest.ContencionExtrema100HilosMismaButaca (46 ms)
+  [       OK ] ConcurrencyTest.ContencionExtrema100HilosMismaButaca (28 ms)
   [ RUN      ] ConcurrencyTest.ReservaMasiva100HilosSinColision
-  [       OK ] ConcurrencyTest.ReservaMasiva100HilosSinColision (221 ms)
-[----------] 3 tests from ExpirationToctouTest (11664 ms)
-[----------] 5 tests from DatabaseIntegrityTest (70 ms)
-[----------] 4 tests from DomainRulesTest (70 ms)
-[==========] 32 tests from 7 test suites ran. (12547 ms total)
-[  PASSED  ] 32 tests.
+  [       OK ] ConcurrencyTest.ReservaMasiva100HilosSinColision (177 ms)
+[----------] 3 tests from ExpirationToctouTest (11718 ms)
+[----------] 5 tests from DatabaseIntegrityTest (69 ms)
+[----------] 4 tests from DomainRulesTest (60 ms)
+[----------] 5 tests from SeatEventsTest (5482 ms)
+[==========] 37 tests from 8 test suites ran. (17905 ms total)
+[  PASSED  ] 37 tests.
 ```
 
 | Suite de Test | Módulo Evaluado | Garantía de Ingeniería |
@@ -382,6 +384,7 @@ CineManager implementa una batería integral con **32 pruebas automatizadas** so
 | **`ExpirationToctouTest`** | Demonio Supervisor | Cero carreras TOCTOU entre purga y compra de última hora. |
 | **`DatabaseIntegrityTest`** | SQLite Relacional | Forzado de modo WAL y auto-rollback transaccional garantizado. |
 | **`DomainRulesTest`** | Reglas de Negocio | Aforo total, tarifas mixtas e inmunidad absoluta a inyecciones SQL. |
+| **`SeatEventsTest`** | Eventos Tiempo Real | Observer sin bloqueos (`RESERVED`/`EXPIRED`), anti-deadlock y parada limpia. |
 
 <p align="center">
   <img src="docs/assets/divider.svg" alt="Section Divider" width="100%" />
