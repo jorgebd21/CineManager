@@ -156,9 +156,24 @@ bool ReservaRepository::eliminar(int id) {
     SqliteStatement stmt(db.getDb(), "DELETE FROM reservas WHERE id = ?");
     if (!stmt.bindInt(1, id)) return false;
 
-    return (stmt.step() == SQLITE_DONE);
+    return (stmt.step() == SQLITE_DONE && sqlite3_changes(db.getDb()) > 0);
   } catch (const std::exception& e) {
     std::cerr << "Error en ReservaRepository::eliminar: " << e.what() << std::endl;
+  }
+  return false;
+}
+
+bool ReservaRepository::eliminarPendiente(int id) {
+  try {
+    SqliteStatement stmt(
+        db.getDb(),
+        "DELETE FROM reservas WHERE id = ? AND estado = 'PENDIENTE'");
+    if (!stmt.bindInt(1, id)) return false;
+
+    return (stmt.step() == SQLITE_DONE && sqlite3_changes(db.getDb()) > 0);
+  } catch (const std::exception& e) {
+    std::cerr << "Error en ReservaRepository::eliminarPendiente: " << e.what()
+              << std::endl;
   }
   return false;
 }

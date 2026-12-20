@@ -32,6 +32,7 @@ class ReservaRepository : public IReservaRepository {
   [[nodiscard]] std::vector<Reserva> obtenerPendientes() override;
   [[nodiscard]] bool actualizar(int id, const Reserva& reserva) override;
   [[nodiscard]] bool eliminar(int id) override;
+  [[nodiscard]] bool eliminarPendiente(int id);
 };
 
 #endif  // RESERVAREPOSITORY_HPP
