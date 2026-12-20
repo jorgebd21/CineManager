@@ -4,13 +4,15 @@
 #include <crow.h>
 
 #include "db/datamanager.hpp"
+#include "ws_session_hub.hpp"
 
 class ApiController {
  private:
   DataManager& db;
+  WsSessionHub& hub;
 
  public:
-  explicit ApiController(DataManager& dataManager);
+  ApiController(DataManager& dataManager, WsSessionHub& wsHub);
 
   void registrarRutas(crow::SimpleApp& app);
 };
