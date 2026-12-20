@@ -1,10 +1,43 @@
 #include "api_controller.hpp"
 
+#include <charconv>
+#include <cstdint>
 #include <ctime>
+#include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
-ApiController::ApiController(DataManager& dataManager) : db(dataManager) {}
+namespace {
+bool extraerIdSesionWs(std::string_view url, int& idSesionOut) {
+  constexpr std::string_view prefix = "/ws/sesiones/";
+  if (!url.starts_with(prefix)) {
+    return false;
+  }
+  std::string_view tail = url.substr(prefix.size());
+  const std::size_t qPos = tail.find('?');
+  if (qPos != std::string_view::npos) {
+    tail = tail.substr(0, qPos);
+  }
+  if (!tail.empty() && tail.back() == '/') {
+    tail.remove_suffix(1);
+  }
+  if (tail.empty()) {
+    return false;
+  }
+  int parsed = 0;
+  const auto [ptr, ec] =
+      std::from_chars(tail.data(), tail.data() + tail.size(), parsed);
+  if (ec != std::errc{} || ptr != tail.data() + tail.size() || parsed <= 0) {
+    return false;
+  }
+  idSesionOut = parsed;
+  return true;
+}
+}  // namespace
+
+ApiController::ApiController(DataManager& dataManager, WsSessionHub& wsHub)
+    : db(dataManager), hub(wsHub) {}
 
 void ApiController::registrarRutas(crow::SimpleApp& app) {
   // 1. Health check endpoint
@@ -12,7 +45,7 @@ void ApiController::registrarRutas(crow::SimpleApp& app) {
   ([]() {
     crow::json::wvalue res;
     res["status"] = "ok";
-    res["app"] = "CineManager REST API v2.0 (C++20 Hexagonal)";
+    res["app"] = "CineManager REST API v2.1.0 (C++20 Hexagonal)";
     return crow::response(200, res);
   });
 
@@ -272,4 +305,41 @@ void ApiController::registrarRutas(crow::SimpleApp& app) {
       return crow::response(409, err);
     }
   });
+
+  // 8. Streaming de eventos de butacas en tiempo real vía WebSocket
+  CROW_WEBSOCKET_ROUTE(app, "/ws/sesiones/<int>")
+      .onaccept([this](const crow::request& req,
+                       std::optional<crow::response>& res, void** userdata) {
+        int idSesion = -1;
+        if (!extraerIdSesionWs(req.url, idSesion)) {
+          crow::json::wvalue err;
+          err["error"] = "Identificador de sesion invalido en ruta WebSocket.";
+          res = crow::response(400, err);
+          return;
+        }
+        if (!db.obtenerSesion(idSesion).esValido()) {
+          crow::json::wvalue err;
+          err["error"] = "Sesion no encontrada.";
+          res = crow::response(404, err);
+          return;
+        }
+        *userdata =
+            reinterpret_cast<void*>(static_cast<std::intptr_t>(idSesion));
+      })
+      .onopen([this](crow::websocket::connection& conn) {
+        const int idSesion =
+            static_cast<int>(reinterpret_cast<std::intptr_t>(conn.userdata()));
+        if (idSesion > 0) {
+          hub.suscribir(idSesion, conn);
+        }
+      })
+      .onclose([this](crow::websocket::connection& conn,
+                      const std::string& /*reason*/, uint16_t /*statusCode*/) {
+        hub.desuscribir(conn);
+        conn.userdata(nullptr);
+      })
+      .onerror([this](crow::websocket::connection& conn,
+                      const std::string& /*errorMsg*/) {
+        hub.desuscribir(conn);
+      });
 }

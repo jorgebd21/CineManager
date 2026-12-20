@@ -6,6 +6,18 @@ El formato se basa estrictamente en [Keep a Changelog](https://keepachangelog.co
 
 ---
 
+## [2.1.0] - 2026-12-20
+
+### 🚀 Añadido (Added)
+* **Streaming de Eventos de Butacas en Tiempo Real (WebSockets):** Nuevo canal bidireccional nativo en Crow (`ws://localhost:8080/ws/sesiones/<id>`) respaldado por `WsSessionHub` *thread-safe* para difundir instantáneamente reservas (`RESERVED`) y liberaciones por caducidad (`EXPIRED`) en formato JSON a todos los clientes suscritos a una sesión.
+* **Observer Desacoplado en el Dominio (`SeatEvent`):** Nuevo contrato puro en `libCineManagerCore.a` (`core/include/db/seat_event.hpp`) y registro seguro `DataManager::setSeatEventCallback()` que despacha notificaciones **fuera** de los bloqueos de sesión y base de datos para evitar *deadlocks* y latencia de red en el *hot path* transaccional.
+* **Nueva Suite `SeatEventsTest` (GoogleTest):** 5 nuevas pruebas automatizadas (elevando el total a **37/37 pruebas en 8 suites**) que validan emisión única bajo contención extrema de 100 hilos, lotes transaccionales con *rollback*, purga selectiva del demonio `std::jthread`, callbacks reentrantes sin *deadlock* y destrucción segura.
+
+### 🐛 Corregido (Fixed)
+* **Verificación Estricta de Filas Afectadas en Borrado (`sqlite3_changes`):** `ReservaRepository::eliminar()` y el nuevo borrado atómico `ReservaRepository::eliminarPendiente()` comprueban ahora `sqlite3_changes() > 0`, impidiendo falsos positivos y eventos `EXPIRED` espurios sobre identificadores inexistentes o reservas ya confirmadas (`COMPRADO`).
+
+---
+
 ## [2.0.0] - 2026-08-17
 
 ### 🚀 Añadido (Added)

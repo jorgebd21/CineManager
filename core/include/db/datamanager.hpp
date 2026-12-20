@@ -18,6 +18,7 @@
 #include "db/repositories/salarepository.hpp"
 #include "db/repositories/sesionrepository.hpp"
 #include "db/repositories/usuariorepository.hpp"
+#include "db/seat_event.hpp"
 #include "models/cine.hpp"
 #include "models/pelicula.hpp"
 #include "models/reserva.hpp"
@@ -41,17 +42,22 @@ class DataManager {
   ReservaRepository reservaRepo;
   UsuarioRepository usuarioRepo;
 
+  std::mutex callbackMutex;
+  std::shared_ptr<const SeatEventCallback> seatEventCallback;
+
   std::mutex cvMutex;
   std::condition_variable cvCleaner;
   std::jthread cleanerThread;
 
   void iniciarLimpiezaLoop(std::stop_token stoken);
+  void emitirEventoButaca(const SeatEvent& event);
 
  public:
   explicit DataManager(const std::string& customDbPath = "");
   ~DataManager();
 
   void detenerDemonioLimpieza();
+  void setSeatEventCallback(SeatEventCallback cb);
 
   // Non-copyable, non-movable facade
   DataManager(const DataManager&) = delete;
