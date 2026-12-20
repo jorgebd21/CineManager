@@ -31,6 +31,26 @@ void DataManager::detenerDemonioLimpieza() {
   }
 }
 
+void DataManager::setSeatEventCallback(SeatEventCallback cb) {
+  std::shared_ptr<const SeatEventCallback> nuevoCb;
+  if (cb) {
+    nuevoCb = std::make_shared<const SeatEventCallback>(std::move(cb));
+  }
+  std::lock_guard<std::mutex> lock(callbackMutex);
+  seatEventCallback = std::move(nuevoCb);
+}
+
+void DataManager::emitirEventoButaca(const SeatEvent& event) {
+  std::shared_ptr<const SeatEventCallback> cbCopy;
+  {
+    std::lock_guard<std::mutex> lock(callbackMutex);
+    cbCopy = seatEventCallback;
+  }
+  if (cbCopy && *cbCopy) {
+    (*cbCopy)(event);
+  }
+}
+
 std::shared_ptr<std::mutex> DataManager::obtenerMutexSesion(int idSesion) {
   std::lock_guard<std::mutex> lock(mapMutex);
   auto it = sessionMutexes.find(idSesion);
@@ -63,10 +83,22 @@ void DataManager::iniciarLimpiezaLoop(std::stop_token stoken) {
     std::vector<Reserva> reservas = obtenerPendientes();
     for (const auto& reserva : reservas) {
       if (TIEMPO_EXPIRACION_SEGUNDOS <= ahora - reserva.getTimestampCreacion()) {
-        auto sesionMtx = obtenerMutexSesion(reserva.getIdSesion());
-        std::lock_guard<std::mutex> lockSesion(*sesionMtx);
-        std::lock_guard<std::mutex> lockDb(db.getMutex());
-        static_cast<void>(reservaRepo.eliminar(reserva.getId()));
+        bool eliminada = false;
+        {
+          auto sesionMtx = obtenerMutexSesion(reserva.getIdSesion());
+          std::lock_guard<std::mutex> lockSesion(*sesionMtx);
+          std::lock_guard<std::mutex> lockDb(db.getMutex());
+          eliminada = reservaRepo.eliminarPendiente(reserva.getId());
+        }
+        if (eliminada) {
+          emitirEventoButaca(SeatEvent{
+              SeatEventType::EXPIRED,
+              reserva.getIdSesion(),
+              reserva.getFila(),
+              reserva.getColumna(),
+              "LIBRE",
+              static_cast<std::int64_t>(std::time(nullptr))});
+        }
       }
     }
   }
@@ -206,20 +238,55 @@ bool DataManager::eliminarSesion(int id) {
 
 // --- Reserva ---
 int DataManager::crearReserva(const Reserva& reserva) {
-  auto sesionMtx = obtenerMutexSesion(reserva.getIdSesion());
-  std::lock_guard<std::mutex> lockSesion(*sesionMtx);
-  std::lock_guard<std::mutex> lockDb(db.getMutex());
+  int nuevoId = -1;
+  {
+    auto sesionMtx = obtenerMutexSesion(reserva.getIdSesion());
+    std::lock_guard<std::mutex> lockSesion(*sesionMtx);
+    std::lock_guard<std::mutex> lockDb(db.getMutex());
 
-  // Inserción directa con control atómico de clave única
-  return reservaRepo.crear(reserva);
+    // Inserción directa con control atómico de clave única
+    nuevoId = reservaRepo.crear(reserva);
+  }
+  if (nuevoId > 0) {
+    const std::int64_t ts = reserva.getTimestampCreacion() > 0
+                                ? static_cast<std::int64_t>(reserva.getTimestampCreacion())
+                                : static_cast<std::int64_t>(std::time(nullptr));
+    emitirEventoButaca(SeatEvent{
+        SeatEventType::RESERVED,
+        reserva.getIdSesion(),
+        reserva.getFila(),
+        reserva.getColumna(),
+        reserva.getEstado(),
+        ts});
+  }
+  return nuevoId;
 }
 
 bool DataManager::crearReservasMultiples(int idSesion, const std::vector<Reserva>& reservas) {
-  auto sesionMtx = obtenerMutexSesion(idSesion);
-  std::lock_guard<std::mutex> lockSesion(*sesionMtx);
-  std::lock_guard<std::mutex> lockDb(db.getMutex());
+  bool exito = false;
+  {
+    auto sesionMtx = obtenerMutexSesion(idSesion);
+    std::lock_guard<std::mutex> lockSesion(*sesionMtx);
+    std::lock_guard<std::mutex> lockDb(db.getMutex());
 
-  return reservaRepo.crearMultiples(reservas);
+    exito = reservaRepo.crearMultiples(reservas);
+  }
+  if (exito) {
+    const std::int64_t ahora = static_cast<std::int64_t>(std::time(nullptr));
+    for (const auto& reserva : reservas) {
+      const std::int64_t ts = reserva.getTimestampCreacion() > 0
+                                  ? static_cast<std::int64_t>(reserva.getTimestampCreacion())
+                                  : ahora;
+      emitirEventoButaca(SeatEvent{
+          SeatEventType::RESERVED,
+          reserva.getIdSesion(),
+          reserva.getFila(),
+          reserva.getColumna(),
+          reserva.getEstado(),
+          ts});
+    }
+  }
+  return exito;
 }
 
 Reserva DataManager::obtenerReserva(int id) {
@@ -249,10 +316,23 @@ bool DataManager::eliminarReserva(int id) {
   }
 
   if (r.getId() != -1) {
-    auto sesionMtx = obtenerMutexSesion(r.getIdSesion());
-    std::lock_guard<std::mutex> lockSesion(*sesionMtx);
-    std::lock_guard<std::mutex> lockDb(db.getMutex());
-    return reservaRepo.eliminar(id);
+    bool eliminada = false;
+    {
+      auto sesionMtx = obtenerMutexSesion(r.getIdSesion());
+      std::lock_guard<std::mutex> lockSesion(*sesionMtx);
+      std::lock_guard<std::mutex> lockDb(db.getMutex());
+      eliminada = reservaRepo.eliminar(id);
+    }
+    if (eliminada) {
+      emitirEventoButaca(SeatEvent{
+          SeatEventType::EXPIRED,
+          r.getIdSesion(),
+          r.getFila(),
+          r.getColumna(),
+          "LIBRE",
+          static_cast<std::int64_t>(std::time(nullptr))});
+    }
+    return eliminada;
   }
   return false;
 }
